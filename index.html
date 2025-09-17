@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            cursor: none; /* Hide default cursor */
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 6px #fff, 0 0 12px #fff;
+            will-change: transform; /* Optimize for GPU */
+        }
+
+        .cursor-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #fff;
+            z-index: 999;
+            will-change: transform, opacity; /* Optimize for GPU */
+        }
+
+        .star {
+            position: absolute;
+            top: -20px;
+            color: #fff;
+            animation: animate 5s linear forwards;
+        }
+
+        .star::before {
+            content: "\f005";
+            font-family: FontAwesome;
+            text-shadow: 0 0 5px #fff, 0 0 20px #fff, 0 0 50px #fff;
+        }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            .star {
+                font-size: 8px;
+            }
+            .custom-cursor {
+                width: 14px;
+                height: 14px;
+            }
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #fff, 0 0 15px #fff;
+            z-index: 15;
+            will-change: transform, opacity;
+        }
+
+        .shooting-stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: transparent;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        :root {
+            --star-size: 3px;
+            --star-glow: rgba(255, 255, 255, 0.15);
+        }
+
+        span.shooting-star {
+            position: absolute;
+            width: var(--star-size);
+            height: var(--star-size);
+            border-radius: 50%;
+            box-shadow: 0 0 0 6px var(--star-glow), 0 0 30px var(--star-glow), 0 0 40px var(--star-glow);
+            animation: shootingStar 3s linear infinite;
+        }
+
+        span.shooting-star::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 180px;
+            height: 1px;
+            background: linear-gradient(90deg, #fff, transparent);
+        }
+
+        @keyframes shootingStar {
+            0% {
+                transform: rotate(-45deg) translateX(0);
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(-45deg) translateX(-1100px);
+                opacity: 0;
+            }
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            color: white;
+            text-align: center;
+            padding: 2em;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1, h2, h3 {
+            color: #fff;
+            text-shadow: 0 0 8px #fff, 0 0 16px #fff, 0 0 24px #fff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2em auto;
+            padding: 2em;
+            background-color: rgba(0, 0, 0, 0.85);
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(255,255,255,0.15);
+            position: relative;
+            z-index: 10;
+            transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            will-change: opacity, transform;
+        }
+
+        #home {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #career {
+            display: none;
+            opacity: 0;
+            transform: scale(0.98);
+        }
+
+        .career-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 1.5em auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .career-img:hover {
+            transform: scale(1.05);
+        }
+
+        p {
+            line-height: 1.6;
+            margin: 1em 0;
+            opacity: 0;
+            animation: fadeIn 0.7s ease-in forwards;
+            animation-delay: 0.3s;
+        }
+
+        ul {
+            margin: 1em 0;
+            padding-left: 2em;
+            opacity: 0;
+            animation: fadeIn 0.7s ease-in forwards;
+            animation-delay: 0.5s;
+        }
+
+        button {
+            display: block;
+            margin: 2em auto;
+            padding: 1em 2em;
+            background-color: #000;
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: none;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            z-index: 10;
+            text-shadow: 0 0 8px #fff;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        button.button-fade-in {
+            animation: buttonFadeIn 0.7s ease forwards;
+        }
+
+        @keyframes buttonFadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.95);
+                box-shadow: 0 0 0 rgba(255,255,255,0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                box-shadow: 0 0 12px rgba(255,255,255,0.3);
+            }
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.4s ease;
+        }
+
+        button:hover::after {
+            left: 100%;
+        }
+
+        button:hover {
+            background-color: #fff;
+            color: #000;
+            box-shadow: 0 0 15px #fff;
+        }
+
+        button:active {
+            background-color: #333;
+            box-shadow: 0 0 5px #fff;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.9em;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: none;
+            text-shadow: 0 0 8px #fff;
+            transition: transform 0.3s ease, text-shadow 0.3s ease, opacity 0.3s ease;
+            z-index: 15;
+            padding: 4px;
+            opacity: 0;
+            animation: buttonFadeIn 0.7s ease forwards 0.2s;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.15);
+            text-shadow: 0 0 12px #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1em;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-cursor"></div>
+    <section class="shooting-stars"></section>
+
+    <!-- Custom Cursor and Particle Script -->
+    <script>
+        const cursor = document.querySelector('.custom-cursor');
+        let lastParticleTime = 0;
+        const particleInterval = 80; // Throttle particle creation (ms)
+
+        function createCursorParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.classList.add('cursor-particle');
+            document.body.appendChild(particle);
+            particle.style.transform = `translate(${x}px, ${y}px)`;
+            const angle = Math.random() * 2 * Math.PI;
+            const distance = 20 + Math.random() * 30;
+            const tx = Math.cos(angle) * distance;
+            const ty = Math.sin(angle) * distance;
+            particle.style.transition = 'all 0.4s ease';
+            requestAnimationFrame(() => {
+                particle.style.transform = `translate(${x + tx}px, ${y + ty}px) scale(0.2)`;
+                particle.style.opacity = '0';
+                setTimeout(() => particle.remove(), 400);
+            });
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            const now = performance.now();
+            cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+
+            if (now - lastParticleTime > particleInterval) {
+                const particleCount = Math.random() * 5 + 5;
+                for (let i = 0; i < particleCount; i++) {
+                    createCursorParticle(e.clientX, e.clientY);
+                }
+                lastParticleTime = now;
+            }
+        });
+    </script>
+
+    <!-- Falling Stars Script -->
+    <script>
+        function stars() {
+            let e = document.createElement("div");
+            e.setAttribute("class", "star");
+            document.body.appendChild(e);
+            e.style.left = Math.random() * window.innerWidth + "px";
+
+            let size = Math.random() * 10;
+            let duration = Math.random() * 2 + 2;
+
+            e.style.fontSize = 10 + size + "px";
+            e.style.animationDuration = 2 + duration + "s";
+            setTimeout(function () {
+                document.body.removeChild(e);
+            }, 5000);
+        }
+
+        setInterval(function () {
+            stars();
+        }, 60);
+    </script>
+
+    <!-- Shooting Stars Script -->
+    <script>
+        const numStars = 12;
+        const colors = ['#ff8c00', '#32cd32', '#1e90ff', '#ff1493', '#ffff54', '#9400d3'];
+
+        const shootingStarsSection = document.querySelector('.shooting-stars');
+
+        for (let i = 0; i < numStars; i++) {
+            const star = document.createElement('span');
+            star.classList.add('shooting-star');
+            const topPosition = Math.random() * window.innerHeight;
+            const rightPosition = Math.random() * window.innerWidth;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const animationDelay = -Math.random() * 2.5 + 's';
+            const animationDuration = (Math.random() * 1 + 1.5) + 's';
+
+            star.style.top = topPosition + 'px';
+            star.style.right = rightPosition + 'px';
+            star.style.background = color;
+            star.style.animationDelay = animationDelay;
+            star.style.animationDuration = animationDuration;
+
+            shootingStarsSection.appendChild(star);
+        }
+    </script>
+
+    <!-- Transition Script -->
+    <script>
+        function animateElement(element, properties, duration) {
+            return new Promise(resolve => {
+                element.style.transition = `all ${duration}s ease`;
+                Object.assign(element.style, properties);
+                element.addEventListener('transitionend', resolve, { once: true });
+            });
+        }
+
+        async function showCareer() {
+            const button = document.querySelector('#home button');
+            const home = document.getElementById('home');
+            const career = document.getElementById('career');
+
+            // Ensure career is hidden and reset
+            career.style.display = 'none';
+            career.style.opacity = '0';
+            career.style.transform = 'scale(0.98)';
+
+            // Fade out button
+            await animateElement(button, { opacity: '0' }, 0.3);
+            button.style.display = 'none';
+
+            // Fade out home
+            await animateElement(home, { opacity: '0' }, 0.3);
+            home.style.display = 'none';
+
+            // Fade in career
+            career.style.display = 'block';
+            await animateElement(career, {
+                opacity: '1',
+                transform: 'scale(1)',
+                boxShadow: '0 0 12px rgba(255,255,255,0.3)'
+            }, 0.4);
+        }
+
+        async function closeCareer() {
+            const career = document.getElementById('career');
+            const careerRect = career.getBoundingClientRect();
+            const careerCenterX = careerRect.left + careerRect.width / 2;
+            const careerCenterY = careerRect.top + careerRect.height / 2;
+
+            // Create particles
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement("div");
+                particle.classList.add("particle");
+                document.body.appendChild(particle);
+                particle.style.transform = `translate(${careerCenterX}px, ${careerCenterY}px)`;
+                const angle = Math.random() * 2 * Math.PI;
+                const distance = 80 + Math.random() * 100;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                requestAnimationFrame(() => {
+                    particle.style.transition = 'all 0.5s ease';
+                    particle.style.transform = `translate(${careerCenterX + tx}px, ${careerCenterY + ty}px) scale(0.2)`;
+                    particle.style.opacity = '0';
+                    setTimeout(() => particle.remove(), 500);
+                });
+            }
+
+            // Fade out career
+            await animateElement(career, { opacity: '0', transform: 'scale(0.98)' }, 0.3);
+            career.style.display = 'none';
+
+            // Fade in home
+            const home = document.getElementById('home');
+            const button = document.querySelector('#home button');
+            home.style.display = 'block';
+            button.style.display = 'block';
+            button.style.opacity = '0';
+            button.classList.remove('button-fade-in');
+            void button.offsetWidth; // Force reflow
+            button.classList.add('button-fade-in');
+            await animateElement(home, {
+                opacity: '1',
+                transform: 'translateY(0)'
+            }, 0.3);
+        }
+
+        // Initialize button fade-in on page load
+        window.addEventListener('load', () => {
+            const button = document.querySelector('#home button');
+            button.classList.add('button-fade-in');
+        });
+    </script>
+
+    <!-- Page 1: About Me -->
+    <header>
+        <h1>About Me</h1>
+    </header>
+    <div class="container" id="home">
+        <h2>Jayden Walligton</h2>
+        <p><strong>Class:</strong> 9B</p>
+        <p><strong>Grade:</strong> 9</p>
+        <p><strong>Semester:</strong> Semester One</p>
+        <button onclick="showCareer()">View Second Page</button>
+    </div>
+
+    <!-- Page 2: Career Interest Page -->
+    <div class="container" id="career">
+        <button class="close-btn" onclick="closeCareer()">✕</button>
+        <h2>Career Interest: Police Officer</h2>
+        <h3>Dream Job Description</h3>
+        <p>My dream job is to become a Police Officer, a role where I can protect and serve my community. As a police officer, I would patrol neighborhoods to maintain safety, respond to emergency calls, investigate crimes, and make arrests when necessary. I’d also write detailed reports, enforce traffic laws, and engage with the community to build trust and promote safety. This career is exciting and meaningful because it allows me to make a real difference by keeping people safe and upholding justice.</p>
+
+        <h3>Qualifications Needed</h3>
+        <p>To become a police officer, I need the following qualifications:</p>
+        <ul>
+            <li><strong>Education:</strong> A high school diploma or GED is required. Some agencies prefer candidates with college coursework or an associate’s degree in criminal justice.</li>
+            <li><strong>Age:</strong> Must be at least 21 years old (some agencies accept 18-year-olds).</li>
+            <li><strong>Physical Fitness:</strong> Pass a physical fitness test to show strength, agility, and endurance.</li>
+            <li><strong>Background Check:</strong> A clean criminal record, good driving history, and stable credit are required.</li>
+            <li><strong>Training:</strong> Complete police academy training, which includes law enforcement techniques, firearms training, and emergency response.</li>
+            <li><strong>Other Requirements:</strong> A valid driver’s license, U.S. citizenship, and passing psychological and polygraph tests.</li>
+        </ul>
+        <p><strong>University and Program:</strong> While not always required, a degree in criminal justice can improve my chances of getting hired and advancing. I could attend Arizona State University’s Bachelor’s in Criminology and Criminal Justice program, which offers courses in law enforcement, criminal law, and investigative techniques to prepare me for this career.</p>
+
+        <h3>Average Salary</h3>
+        <p>The average annual salary for a police officer in the United States is approximately $74,910. Starting salaries are around $63,488, while experienced officers in high-paying areas like California can earn up to $113,460 or more.</p>
+
+        <h3>Companies to Work For</h3>
+        <p>As a police officer, I could work for agencies such as:</p>
+        <ul>
+            <li>Local Police Departments (e.g., New York Police Department, Los Angeles Police Department)</li>
+            <li>Sheriff’s Offices (e.g., Maricopa County Sheriff’s Office)</li>
+            <li>State Police or Highway Patrol (e.g., California Highway Patrol)</li>
+            <li>Federal Agencies (e.g., FBI or DEA, with additional training)</li>
+        </ul>
+
+        <h3>Career Image</h3>
+        <img src="https://via.placeholder.com/600x400?text=Police+Officer" alt="Male Police Officer in Uniform" class="career-img">
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Jayden Walligton. All rights reserved.</p>
+    </footer>
+</body>
+</html>
